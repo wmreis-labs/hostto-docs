@@ -38,7 +38,7 @@ A API confere a mesma regra.
 
 ### Gerar o link
 
-O botão **Gerar link de pagamento** fica habilitado quando a reserva tem valor em aberto e o contrato vinculado está assinado por todos no Autentique. A tela lê a etapa do contrato no mesmo resumo que alimenta o painel da reserva.
+O botão **Gerar link de pagamento** fica habilitado quando a reserva tem valor em aberto e o contrato vinculado está assinado por todos no Autentique. A tela lê a etapa do contrato no mesmo resumo que alimenta o painel da reserva. O motivo aparece também em texto abaixo do botão.
 
 | Situação | O botão |
 | --- | --- |
@@ -46,6 +46,8 @@ O botão **Gerar link de pagamento** fica habilitado quando a reserva tem valor 
 | Sem contrato vinculado | Desabilitado, com a dica "Vincule e assine o contrato antes de gerar o link" |
 | Contrato em preparo ou aguardando assinatura | Desabilitado, com a dica "O link sai depois que todos assinarem o contrato" |
 | Contrato marcado como assinado pelo operador, sem o Autentique | Desabilitado, com a dica "O contrato precisa estar assinado no Autentique" |
+| Contrato com vínculo ou verificação a revisar | Desabilitado, com a dica "Revise o contrato da reserva antes de gerar o link" |
+| Etapa do contrato carregando | Desabilitado até a resposta |
 | Sem valor em aberto | Desabilitado, com a dica "A reserva não tem valor em aberto" |
 
 Quando a tela não tem a etapa do contrato (reserva anterior a hoje, fora do resumo), o botão fica habilitado e a API decide. A resposta 409 aparece com a mensagem da API.
