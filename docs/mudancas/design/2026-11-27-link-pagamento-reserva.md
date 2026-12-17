@@ -2,12 +2,13 @@
 
 **Status:** aberta
 **Data:** 2026-11-27
+**Revisão:** 2026-12-17, o link nasce depois que os envolvidos assinam o contrato.
 
 O problema de produto está no [PRD do Testto Pay](https://wmreis-labs.github.io/wmreis-docs/mudancas/prd/2026-11-21-testto-pay/). A decisão está no [ADR](https://wmreis-labs.github.io/wmreis-docs/mudancas/adr/2026-11-21-testto-pay-pagamentos/). As rotas, os estados da cobrança e a confirmação do pagamento estão no [design do serviço](https://wmreis-labs.github.io/airtestto-docs/mudancas/design/2026-11-21-pagamentos-testto-pay/).
 
 ## Objetivo
 
-Na reserva, quem cuida dela gera o link de cartão, copia ou envia ao hóspede e vê se foi pago, sem sair do Hostto.
+Na reserva, quem cuida dela gera o link de cartão, copia ou envia ao hóspede e vê se foi pago, sem sair do Hostto. O link vem depois do contrato: só sai quando todos os envolvidos assinaram no Autentique.
 
 A tela mostra o estado que a API devolve. Ela não fala com o provedor e não manda valor: o valor do link é o valor em aberto da própria reserva, calculado no backend.
 
@@ -24,6 +25,8 @@ O bloco **Link de pagamento** fica no painel da reserva no calendário, na seç�
 
 O bloco aparece em reserva e pré-reserva que não estão canceladas. Nos outros tipos de evento, ele não aparece.
 
+Na pré-reserva o bloco mostra só o motivo: "Pré-reserva não gera link. Confirme a reserva e assine o contrato." Link gerado antes desta revisão continua visível com o estado.
+
 | Papel | O que faz |
 | --- | --- |
 | `Admin`, `Operacional` e `Financeiro` | Geram o link, copiam e compartilham |
@@ -35,7 +38,17 @@ A API confere a mesma regra.
 
 ### Gerar o link
 
-O botão **Gerar link de pagamento** fica habilitado quando a reserva tem valor em aberto. Sem valor em aberto, o botão fica desabilitado com a dica "A reserva não tem valor em aberto".
+O botão **Gerar link de pagamento** fica habilitado quando a reserva tem valor em aberto e o contrato vinculado está assinado por todos no Autentique. A tela lê a etapa do contrato no mesmo resumo que alimenta o painel da reserva.
+
+| Situação | O botão |
+| --- | --- |
+| Contrato assinado e verificado no Autentique | Habilitado |
+| Sem contrato vinculado | Desabilitado, com a dica "Vincule e assine o contrato antes de gerar o link" |
+| Contrato em preparo ou aguardando assinatura | Desabilitado, com a dica "O link sai depois que todos assinarem o contrato" |
+| Contrato marcado como assinado pelo operador, sem o Autentique | Desabilitado, com a dica "O contrato precisa estar assinado no Autentique" |
+| Sem valor em aberto | Desabilitado, com a dica "A reserva não tem valor em aberto" |
+
+Quando a tela não tem a etapa do contrato (reserva anterior a hoje, fora do resumo), o botão fica habilitado e a API decide. A resposta 409 aparece com a mensagem da API.
 
 O botão abre uma confirmação com:
 
@@ -77,7 +90,7 @@ Quando o pagamento é confirmado, o backend soma o valor em Pago e recalcula o P
 ## Estados
 
 - **Gerando.** O botão mostra progresso e fica desabilitado até a resposta.
-- **Sem valor em aberto (409).** A tela mostra a mensagem da API.
+- **Sem valor em aberto ou contrato sem assinatura (409).** A tela mostra a mensagem da API.
 - **Falha no provedor (502).** A tela mostra "O provedor não gerou o link agora; tente de novo".
 - **Sem permissão (403).** A tela mostra a mensagem da API.
 - **Leitor.** Vê o estado e copia o link, sem os botões de gerar.
