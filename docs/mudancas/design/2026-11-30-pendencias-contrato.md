@@ -1,7 +1,7 @@
 # Design: pendências de contrato em Contratos
 
 **Status:** aceita
-**Data:** 2026-11-30
+**Data:** 2026-11-30, atualizado em 2026-12-19 com um contrato por reserva ([airtestto #624](https://github.com/wmreis-labs/airtestto/issues/624), [hostto #284](https://github.com/wmreis-labs/hostto/issues/284), [hostto #285](https://github.com/wmreis-labs/hostto/issues/285))
 
 Muda o [calendário de ocupação](2026-10-14-calendario-ocupacao.md) e o painel "Contratos das próximas reservas", entregue em 19/10/2026. As categorias e a consulta (`GET /events/contract-overview`) continuam as mesmas. Nada muda no backend.
 
@@ -78,6 +78,8 @@ Em reserva confirmada, o painel do evento ganha a seção **Contrato** acima dos
 | Situação | A seção mostra | Botão principal |
 | --- | --- | --- |
 | Sem contrato | "Sem contrato" | Gerar contrato, com a regra de campos obrigatórios de hoje |
+| Sem contrato, com um contrato do mesmo cliente, imóvel e data | "Sem contrato" | Vincular este contrato, e Ver contrato existente como secundário |
+| Sem contrato, com mais de um contrato possível | "Sem contrato" | Revisar contratos, que abre a aba Pendências |
 | Rascunho | Etapa 1 | Continuar preparação |
 | Revisado pelo cliente | Etapa 2 | Enviar para assinatura |
 | Enviado para assinatura | Etapa 3 e o progresso | Ver assinaturas |
@@ -86,6 +88,30 @@ Em reserva confirmada, o painel do evento ganha a seção **Contrato** acima dos
 | Revisar vínculo | "Revisar vínculo" e as advertências | Revisar contratos, que abre a aba Pendências na reserva |
 
 Os rótulos e destinos são os mesmos da aba Pendências. Com contrato vinculado, **Abrir contrato** aparece como botão secundário quando não é o principal.
+
+### Um contrato por reserva
+
+Regra do serviço no [design do contrato](https://wmreis-labs.github.io/airtestto-docs/mudancas/design/2026-12-07-contrato-reabre-assinatura/). A tela:
+
+- **Gerar contrato**, pela reserva ou pelo assistente aberto a partir dela, manda a reserva junto. A API grava o vínculo nos dois lados.
+- O assistente aberto em Contratos sem reserva não gera contrato: o botão fica bloqueado com o aviso "O contrato precisa de uma reserva. Abra a reserva no calendário e clique em Gerar contrato."
+- Se a reserva já tem contrato em aberto, a API recusa e a tela mostra "A reserva já tem um contrato em aberto. Abra o contrato existente em vez de gerar outro.", com o link do contrato.
+- **Vincular este contrato** usa a mesma rota do painel. Falha mostra "Não foi possível vincular. Atualize a reserva e tente de novo."
+
+### Cancelar a reserva
+
+Trocar o status de uma reserva com contrato para **Cancelado** abre a confirmação "Cancelar a reserva?" antes de salvar. O texto depende da situação do contrato:
+
+| Contrato | Texto |
+| --- | --- |
+| Rascunho, revisado ou recusado | O contrato ainda não foi assinado e será cancelado junto |
+| Aguardando assinatura | O contrato será cancelado e o pedido de assinatura será apagado no Autentique |
+| Assinado | O contrato não será cancelado nem apagado; vai para revisão no painel de contratos |
+| Situação desconhecida | Explica as duas regras |
+
+**Voltar** mantém a reserva como estava. **Cancelar reserva** salva o status. Reserva sem contrato, ou com contrato já cancelado, cancela sem confirmação, como antes.
+
+Na aba Pendências, reserva cancelada que ainda tem contrato em aberto aparece em **Revisar vínculo**, com o aviso "Reserva cancelada com contrato assinado" ou "Reserva cancelada com contrato em aberto".
 
 ## Estados
 
@@ -97,7 +123,7 @@ Os rótulos e destinos são os mesmos da aba Pendências. Com contrato vinculado
 
 ## Fora deste desenho
 
-- Mudar categorias, regras de vínculo ou a consulta `contract-overview`.
+- Mudar as categorias ou a consulta `contract-overview`. As regras de vínculo mudaram em 2026-12-19 (seção Um contrato por reserva) e ficam no serviço.
 - Cancelados no calendário do imóvel (mês, semana e dia). Só a grade de ocupação recolhe cancelados.
 - Envio de lembrete ao cliente para assinar.
 - Contrato no card do celular além do que o painel da reserva já mostra.
