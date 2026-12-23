@@ -1,7 +1,7 @@
 # Design: pendências de contrato em Contratos
 
 **Status:** aceita
-**Data:** 2026-11-30, atualizado em 2026-12-19 com um contrato por reserva ([airtestto #624](https://github.com/wmreis-labs/airtestto/issues/624), [hostto #284](https://github.com/wmreis-labs/hostto/issues/284), [hostto #285](https://github.com/wmreis-labs/hostto/issues/285))
+**Data:** 2026-11-30, atualizado em 2026-12-19 com um contrato por reserva ([airtestto #624](https://github.com/wmreis-labs/airtestto/issues/624), [hostto #284](https://github.com/wmreis-labs/hostto/issues/284), [hostto #285](https://github.com/wmreis-labs/hostto/issues/285)) e em 2026-12-23 com o encerramento de contrato assinado ([airtestto #677](https://github.com/wmreis-labs/airtestto/issues/677), [hostto #292](https://github.com/wmreis-labs/hostto/issues/292))
 
 Muda o [calendário de ocupação](2026-10-14-calendario-ocupacao.md) e o painel "Contratos das próximas reservas", entregue em 19/10/2026. As categorias e a consulta (`GET /events/contract-overview`) continuam as mesmas. Nada muda no backend.
 
@@ -85,6 +85,7 @@ Em reserva confirmada, o painel do evento ganha a seção **Contrato** acima dos
 | Enviado para assinatura | Etapa 3 e o progresso | Ver assinaturas |
 | Assinado eletronicamente | Etapa 4 | Abrir contrato |
 | Concluído administrativamente | "Concluído administrativamente", sem afirmar assinatura eletrônica | Abrir contrato |
+| Contrato vinculado cancelado, sem outro em aberto para a reserva | "Revisar vínculo" e as advertências | Gerar contrato, e Ver contrato cancelado como secundário |
 | Revisar vínculo | "Revisar vínculo" e as advertências | Revisar contratos, que abre a aba Pendências na reserva |
 
 Os rótulos e destinos são os mesmos da aba Pendências. Com contrato vinculado, **Abrir contrato** aparece como botão secundário quando não é o principal.
@@ -112,6 +113,20 @@ Trocar o status de uma reserva com contrato para **Cancelado** abre a confirmaç
 **Voltar** mantém a reserva como estava. **Cancelar reserva** salva o status. Reserva sem contrato, ou com contrato já cancelado, cancela sem confirmação, como antes.
 
 Na aba Pendências, reserva cancelada que ainda tem contrato em aberto aparece em **Revisar vínculo**, com o aviso "Reserva cancelada com contrato assinado" ou "Reserva cancelada com contrato em aberto".
+
+### Encerrar contrato assinado
+
+Para quando o cliente troca a data ou desiste depois de assinar. O detalhe do contrato assinado mostra **Encerrar contrato** para quem pode alterar contratos.
+
+A janela "Encerrar este contrato?" diz que a data fica livre, que o documento assinado continua no Autentique e que não dá para desfazer. O motivo é obrigatório:
+
+- Cliente trocou a data;
+- Cliente desistiu da locação;
+- Outro motivo, com descrição obrigatória.
+
+Depois de encerrar, o contrato mostra "Contrato encerrado", com o motivo, a data e quem encerrou. Se a locação continua em outra data, o operador abre a reserva, gera o contrato novo e colhe as assinaturas de novo.
+
+Contrato que ainda não foi assinado continua com **Cancelar este contrato** e, em assinatura, **Cancelar assinatura e editar**.
 
 ## Estados
 
